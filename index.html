@@ -27,29 +27,22 @@ img { display:block; width:100%; height:100%; object-fit:cover; }
 header {
   position:relative; min-height:730px; height:90vh; max-height:950px;
   display:flex; align-items:center; overflow:hidden; isolation:isolate; color:var(--white);
-  background:
-    radial-gradient(ellipse at 70% 45%,rgba(73,111,255,.25),transparent 35%),
-    radial-gradient(ellipse at 85% 85%,rgba(0,56,90,.5),transparent 40%),
-    linear-gradient(140deg,#061a2d,#073c61 65%,#101e55);
+  background:radial-gradient(ellipse at 72% 45%,rgba(64,130,255,.32),transparent 45%),linear-gradient(140deg,#020a14,#061a2d 55%,#0b1b4a);
 }
 header::before {
-  content:""; position:absolute; inset:0; z-index:-1; opacity:.08;
-  background-image:
-    linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
-  background-size:65px 65px;
+  content:""; position:absolute; top:0; bottom:0; left:0; width:22%; z-index:-1; opacity:.55;
+  background:linear-gradient(90deg,transparent 8%,#0d4f86 8% 14%,transparent 14% 22%,#9fe6f2 22% 25%,transparent 25% 38%,#14358c 38% 56%,transparent 56% 66%,#5cb8e0 66% 68%,transparent 68%);
+  -webkit-mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent);
+  mask-image:linear-gradient(transparent,#000 30%,#000 60%,transparent);
 }
+header::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:repeating-linear-gradient(rgba(200,230,255,.06) 0 1px,transparent 1px 4px); }
 header .wrap { position:relative; z-index:3; }
-.hero-title { max-width:850px; font-size:clamp(4rem,11vw,9.5rem); line-height:.85; letter-spacing:-.065em; text-shadow:0 5px 35px rgba(90,160,255,.2); }
-.hero-title span { display:block; font-weight:300; color:#aabfe1; padding-left:12%; }
-.bubble { position:absolute; border:1px solid rgba(224,238,255,.2); border-radius:50%; pointer-events:none; animation:float 10s ease-in-out infinite alternate; }
-.bubble::after { content:""; position:absolute; inset:14%; border:1px solid rgba(224,238,255,.2); border-radius:50%; }
-.b1 { width:460px; height:460px; right:7%; top:12%; }
-.b2 { width:310px; height:310px; right:12%; top:23%; animation-delay:-3s; }
-.b3 { width:160px; height:160px; right:18%; top:34%; animation-delay:-6s; background:radial-gradient(circle,rgba(91,178,231,.3),transparent 70%); }
-header::after { content:""; position:absolute; width:13px; height:13px; border-radius:50%; background:#dceaff; box-shadow:0 0 25px #82caff; right:21%; top:22%; }
-@keyframes float { to { transform:translateY(20px); } }
-.wave { position:absolute; bottom:-1px; left:0; width:100%; height:90px; fill:var(--paper); z-index:1; }
+.h-art { position:absolute; z-index:1; width:min(820px,68vw); height:auto; right:-4%; top:50%; transform:translateY(-52%); pointer-events:none; }
+.hero-title { max-width:850px; font-size:clamp(4rem,10vw,8.8rem); font-weight:300; line-height:.9; letter-spacing:-.06em; text-shadow:0 0 18px #061a2d,0 0 45px #061a2d,0 0 30px rgba(140,200,255,.45); }
+.hero-title span { display:block; font-size:.62em; color:#c4ddf7; padding-left:14%; letter-spacing:-.035em; }
+.orbit { transform-origin:560px 390px; animation:spin 60s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.wave { position:absolute; bottom:-1px; left:0; width:100%; height:90px; fill:var(--paper); z-index:3; }
 
 /* ЦЕНЫ */
 section { padding:4rem 0; }
@@ -91,13 +84,11 @@ dialog::backdrop { background:rgba(3,10,25,.94); backdrop-filter:blur(12px); }
 
 /* ТЕЛЕФОН */
 @media (max-width:700px) {
-  header { min-height:650px; height:85vh; max-height:800px; }
-  .hero-title { font-size:clamp(4rem,16vw,7rem); }
+  header { min-height:650px; height:85vh; max-height:800px; align-items:flex-end; }
+  header .wrap { padding-bottom:125px; }
+  .h-art { width:145vw; right:-35vw; top:2%; transform:none; }
+  .hero-title { font-size:clamp(3.6rem,18vw,7rem); }
   .hero-title span { padding-left:5%; }
-  .b1 { width:300px; height:300px; right:-110px; top:12%; }
-  .b2 { width:210px; height:210px; right:-65px; top:20%; }
-  .b3 { width:100px; height:100px; right:-10px; top:29%; }
-  header::after { right:20%; top:20%; }
   section { padding:2.7rem 0; }
   .about { grid-template-columns:1fr; gap:1.5rem; }
   .about .photo { width:100%; max-width:420px; margin:auto; }
@@ -121,9 +112,38 @@ dialog::backdrop { background:rgba(3,10,25,.94); backdrop-filter:blur(12px); }
 <body>
 
 <header>
-  <i class="bubble b1"></i>
-  <i class="bubble b2"></i>
-  <i class="bubble b3"></i>
+  <svg class="h-art" viewBox="0 0 900 780" aria-hidden="true">
+    <defs>
+      <radialGradient id="orb"><stop offset=".25" stop-color="#fff"/><stop offset="1" stop-color="#3d8fe0"/></radialGradient>
+      <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g fill="none">
+      <circle cx="560" cy="390" r="245" stroke="#a9eef6" stroke-width="42" opacity=".85"/>
+      <circle cx="560" cy="390" r="190" stroke="#061a2d" stroke-width="44"/>
+      <circle cx="560" cy="390" r="105" stroke="#d9f4ff" stroke-width="2"/>
+      <circle cx="560" cy="390" r="335" stroke="#cfe8ff" opacity=".35"/>
+      <path d="M560 45A345 345 0 0 1 905 390" stroke="#2c4bd8" stroke-width="18"/>
+      <ellipse cx="560" cy="390" rx="360" ry="100" transform="rotate(-24 560 390)" stroke="#8fd3ea" opacity=".7"/>
+      <path d="M250 700L850 80" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" opacity=".7"/>
+    </g>
+    <g class="orbit">
+      <circle cx="560" cy="390" r="152" fill="none" stroke="#9fdcf0" opacity=".6"/>
+      <circle cx="712" cy="390" r="9" fill="#fff" filter="url(#glow)"/>
+      <circle cx="275" cy="390" r="24" fill="url(#orb)" filter="url(#glow)"/>
+    </g>
+    <path fill="#d5ecff" opacity=".22" d="M300 510h56v56h-56zM412 510h56v56h-56zM356 566h56v56h-56zM468 566h56v56h-56zM300 622h56v56h-56zM412 622h56v56h-56z"/>
+    <g fill="none" stroke="#fff" stroke-width="1.5">
+      <path d="M290 130h160v150H290zM690 500h130v140H690zM450 280L560 390M450 130L690 500"/>
+      <path d="M278 118h24v24h-24zM438 268h24v24h-24zM443 123h14v14h-14zM283 273h14v14h-14zM678 488h24v24h-24zM808 628h24v24h-24zM813 493h14v14h-14zM683 633h14v14h-14z"/>
+      <circle cx="370" cy="205" r="52"/><circle cx="370" cy="205" r="18"/>
+      <path d="M370 135v140M300 205h140" opacity=".5"/>
+    </g>
+    <circle cx="370" cy="205" r="9" fill="#fff" filter="url(#glow)"/>
+    <g fill="#d7eaff" font-family="Manrope,sans-serif" font-size="14">
+      <text x="290" y="108">#99CCFF</text><text x="690" y="672">#6699FF</text>
+      <text transform="translate(895 440) rotate(90)">moon year</text>
+    </g>
+  </svg>
   <div class="wrap">
     <h1 class="hero-title">PysXomak <span>commission</span></h1>
   </div>
