@@ -56,7 +56,7 @@ section { padding:4rem 0; }
 .about { display:grid; grid-template-columns:minmax(240px,.9fr) 1.2fr; gap:3rem; align-items:center; }
 .about h3 { margin-bottom:1.1rem; padding-left:.3rem; font-size:1.8rem; font-weight:600; }
 .about p { padding:.35rem 0 .35rem 1rem; color:#52657c; font-size:.9rem; }
-.photo { aspect-ratio:1/1; overflow:hidden; position:relative; background:linear-gradient(135deg,#a5bfd8,#073c61); border:1px solid rgba(255,255,255,.65); box-shadow:0 12px 35px rgba(15,48,90,.1); }
+.photo { border-radius:24px; aspect-ratio:1/1; overflow:hidden; position:relative; background:linear-gradient(135deg,#a5bfd8,#073c61); border:1px solid rgba(255,255,255,.65); box-shadow:0 12px 35px rgba(15,48,90,.1); }
 .photo img { transition:transform .65s ease; }
 .photo:hover img { transform:scale(1.035); }
 .duo { display:grid; grid-template-columns:repeat(2,minmax(0,300px)); justify-content:center; gap:1.5rem; padding-top:0; }
@@ -65,14 +65,14 @@ section { padding:4rem 0; }
 .duo p { font-size:.85rem; line-height:1.9; color:#52677d; }
 
 /* ТЁМНАЯ ЧАСТЬ */
-.more { background:var(--night); padding:7rem 0 3rem; border-radius:55px 55px 0 0; color:var(--white); }
+.more { background:var(--night); padding:7rem 0 1.5rem; border-radius:55px 55px 0 0; color:var(--white); }
 .glass { background:radial-gradient(ellipse at 50% 0%,#234a73,#062b55 75%); padding:clamp(1.5rem,4vw,2.5rem); }
 .glass p { color:#d1dcec; padding:.3rem 0; }
 .glass p:last-child { margin-top:.5rem; }
-.gallery { background:var(--night); color:var(--white); padding:3rem 0 0; }
+.gallery { background:var(--night); color:var(--white); padding:1rem 0 0; }
 .gallery h2 { color:#aab8d5; font-size:clamp(3.5rem,8vw,6rem); margin-bottom:1.5rem; }
 .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.2rem; }
-.grid button { display:block; width:100%; aspect-ratio:1/1; border:1px solid rgba(220,240,255,.25); border-radius:12px; overflow:hidden; cursor:zoom-in; background:linear-gradient(145deg,#173e68,#426b9a); box-shadow:0 12px 35px rgba(0,0,0,.2); }
+.grid button { display:block; width:100%; aspect-ratio:1/1; border:1px solid rgba(220,240,255,.25); border-radius:24px; overflow:hidden; cursor:zoom-in; background:linear-gradient(145deg,#173e68,#426b9a); box-shadow:0 12px 35px rgba(0,0,0,.2); }
 .grid img { transition:transform .65s ease,filter .65s ease; }
 .grid button:hover img { transform:scale(1.045); filter:brightness(1.07); }
 .grid .face img { object-position:0% 30%; transform-origin:50% 30%; }
@@ -104,11 +104,11 @@ dialog::backdrop { background:rgba(3,10,25,.94); backdrop-filter:blur(12px); }
   .duo { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; padding-top:0; }
   .duo h3 { font-size:1.25rem; }
   .duo p { font-size:.78rem; }
-  .more { padding:2.5rem 0 3rem; border-radius:35px 35px 0 0; }
+  .more { padding:2.5rem 0 1rem; border-radius:35px 35px 0 0; }
   .more .glass { padding:2rem 1.5rem; }
-  .gallery { padding:3rem 0 0; }
-  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.9rem; }
-  .grid button { border-radius:10px; }
+  .gallery { padding:1rem 0 0; }
+  .grid { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .grid button { border-radius:20px; }
   .contacts { padding:5rem 0 3rem; }
   .contacts a { padding:.8rem 1rem; font-size:.75rem; }
 }
