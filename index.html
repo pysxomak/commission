@@ -76,12 +76,36 @@ section{padding:2rem 0}
     <!-- ВАШЕ ФОТО: images/me.jpg -->
     <div class="photo"><img src="images/me.jpg" alt="Моё фото" onerror="this.remove()"></div>
     <div>
-      <p>• Head: 350₽ / 250тгзв</p>
-      <p>• Half: 500₽ / 400тгзв</p>
-      <p>• Full: 800₽ / 700тгзв</p>
+    <h3>Полноценный арт</h3>
+      <p>Хед: 350₽ / 250тгзв</p>
+      <p>Халф: 500₽ / 400тгзв</p>
+      <p>Фулл: 800₽ / 700тгзв</p>
     </div>
   </section>
 
+<!-- ДВА ФОТО: начало -->
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,260px));justify-content:center;gap:1.2rem;padding-top:0}
+.duo .photo{aspect-ratio:4/5;border-radius:16px}
+.duo h3{font:italic 500 1.6rem/1.15 'Cormorant Garamond',serif;margin:.7rem 0 .3rem}
+.duo p{font-size:.95rem}
+</style>
+<section class="wrap duo">
+  <article>
+    <div class="photo"><img src="images/a.jpg" alt="Первое фото" onerror="this.remove()"></div>
+    <h3>Чиби</h3>
+    <p>Фиксированно 100₽ / 150тгзв</p>
+  </article>
+  <article>
+    <div class="photo"><img src="images/b.jpg" alt="Второе фото" onerror="this.remove()"></div>
+    <h3>Скетч</h3>
+      <p>Хед: 150₽ / 100тгзв</p>
+      <p>Халф: 250₽ / 200тгзв</p>
+      <p>Фулл: 400₽ / 350тгзв</p>
+  </article>
+</section>
+<!-- ДВА ФОТО: конец -->
+  
   <section class="more">
     <div class="wrap glass">
       <p>Сложный фон + 150₽ / 100тгзв</p>
